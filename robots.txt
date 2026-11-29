@@ -1,0 +1,30 @@
+# hypotheekrente-api.nl – zoekmachines en AI-assistenten zijn welkom
+User-agent: *
+Allow: /
+
+# AI-crawlers expliciet toegestaan (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://hypotheekrente-api.nl/sitemap.xml

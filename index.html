@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypotheekrente API</title>
+<meta name="description" content="Hypotheekrente-API en webservices: actuele hypotheekrentetarieven van banken, verzekeraars en regiepartijen in één koppeling. Een initiatief van Holland Webservices en de Nationale Hypotheekbond.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath fill-rule='evenodd' d='M70 23.5L40 7L10 23.5V56.5L40 73L70 56.5V23.5ZM40 12.7L15 26.5V53.5L40 67.3L55.3 58.9L36.5 40H43.5L59.9 56.4L65 53.5V26.5L40 12.7Z' fill='%23FFCD00'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#1D2632; --navy-2:#283445; --yellow:#FFCD00; --yellow-soft:#FFF5CC;
+  --grey-blue:#CAD5E3; --teal:#6DA6B9; --pink:#E46F90; --orange:#EA973E; --sand:#EEE3C3;
+  --bg:#FFFFFF; --bg-alt:#F5F7FA; --text:#1D2632; --muted:#5A6676; --line:#E3E8EF;
+  --radius:16px; --max:1180px;
+  --font:"Metropolis","Montserrat","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--yellow);padding:8px 14px;border-radius:8px;z-index:100}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--yellow)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s,color .15s,border-color .15s;white-space:nowrap}
+.btn svg{width:20px;height:20px}
+.btn:hover{transform:translateY(-1px)}
+.btn-yellow{background:var(--yellow);color:var(--navy)}
+.btn-yellow:hover{background:#ffd633}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-outline{border-color:var(--navy);color:var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(29,38,50,.97);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.06em;font-size:1rem}
+.brand svg{width:36px;height:36px;color:var(--yellow)}
+.brand small{display:block;font-weight:500;letter-spacing:.02em;font-size:.72rem;color:var(--grey-blue)}
+.menu{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-weight:600;font-size:.95rem;color:#E9EEF5}
+.menu a:hover{color:var(--yellow)}
+.nav .btn{padding:10px 18px}
+.burger{display:none;background:none;border:0;color:#fff;padding:6px;cursor:pointer}
+.burger svg{width:30px;height:30px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:88px;padding-bottom:104px}
+.hero .eyebrow{color:var(--grey-blue)}
+.hero h1 span{color:var(--yellow)}
+.hero .lead{color:#C9D3E0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hex-bg{position:absolute;right:-120px;top:-80px;width:560px;height:560px;color:rgba(255,205,0,.06);pointer-events:none}
+.code{background:#121A24;border:1px solid #2E3B4E;border-radius:var(--radius);box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;position:relative}
+.code-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #2E3B4E;font-size:.8rem;color:#8C9AB0}
+.code-head i{width:11px;height:11px;border-radius:50%;background:#3A475B;display:inline-block}
+.code-head i:nth-child(1){background:var(--pink)}.code-head i:nth-child(2){background:var(--yellow)}.code-head i:nth-child(3){background:var(--teal)}
+.code-head span{margin-left:8px}
+.code pre{margin:0;padding:20px 22px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#D7DFEA;overflow-x:auto}
+.k{color:var(--teal)}.s{color:var(--yellow)}.n{color:var(--orange)}.c{color:#6F7D92}
+.code-note{padding:10px 22px 14px;font-size:.75rem;color:#8C9AB0;border-top:1px solid #2E3B4E}
+
+/* sections */
+section{padding:96px 0}
+.alt{background:var(--bg-alt)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.head p{margin:0}
+
+/* portals */
+.portals{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.portal{position:relative;display:flex;flex-direction:column;gap:14px;padding:36px;border-radius:24px;text-decoration:none;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.portal:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(29,38,50,.15)}
+.portal .ic{width:64px;height:64px;border-radius:16px;display:grid;place-items:center}
+.portal .ic svg{width:40px;height:40px}
+.portal p{margin:0;max-width:440px}
+.portal .url{font-size:.85rem;font-weight:600;opacity:.75;word-break:break-all}
+.portal .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.portal .go svg{width:20px;height:20px;transition:transform .2s}
+.portal:hover .go svg{transform:translateX(4px)}
+.p-yellow{background:var(--yellow);color:var(--navy)}
+.p-yellow .ic{background:var(--navy);color:var(--yellow)}
+.p-navy{background:var(--navy);color:#fff}
+.p-navy .ic{background:var(--yellow);color:var(--navy)}
+.p-navy .tag{background:rgba(255,255,255,.12)}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(29,38,50,.1)}
+
+/* api grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--yellow);transform:translateY(-3px);box-shadow:0 12px 28px rgba(29,38,50,.08)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--yellow-soft);color:var(--navy);display:grid;place-items:center}
+.card .ic svg{width:32px;height:32px}
+.card h3{margin:0}
+.card p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.5}
+.card.more{background:var(--navy);color:#fff;border-color:var(--navy);text-decoration:none}
+.card.more .ic{background:var(--yellow)}
+.card.more p{color:var(--grey-blue)}
+
+/* app banner */
+.app{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;background:var(--yellow-soft);border-radius:24px;padding:48px;position:relative;overflow:hidden}
+.app h2{margin-bottom:.3em}
+.app p{margin:0;color:var(--muted)}
+.app .deco{position:absolute;right:-40px;bottom:-60px;width:240px;height:240px;color:rgba(255,205,0,.35);pointer-events:none}
+.app .btn{position:relative}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:#fff;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--c)}
+.svc .ic{width:56px;height:56px;color:var(--c)}
+.svc .ic svg{width:56px;height:56px}
+.svc p{color:var(--muted);margin:0 0 8px}
+.svc .btn{align-self:flex-start;margin-top:auto}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cbox{display:grid;gap:16px}
+.cline{display:flex;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;transition:border-color .2s}
+.cline:hover{border-color:var(--yellow)}
+.cline .ic{width:48px;height:48px;border-radius:12px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;flex:none}
+.cline .ic svg{width:28px;height:28px}
+.cline small{display:block;color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.cline strong{font-size:1.1rem;word-break:break-all}
+
+/* footer */
+footer{background:var(--navy);color:#C9D3E0;padding:56px 0 32px;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--yellow)}
+.fbottom{margin-top:40px;padding-top:24px;border-top:1px solid #2E3B4E;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#8C9AB0}
+
+/* responsive */
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero .wrap{grid-template-columns:1fr;gap:48px;padding-top:64px;padding-bottom:72px}
+}
+@media (max-width:860px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--navy);padding:8px 24px 20px;border-top:1px solid #2E3B4E}
+  .menu.open{display:flex}
+  .menu li{width:100%}
+  .menu a{display:block;padding:12px 0}
+  .menu .btn{margin-top:8px}
+  .burger{display:block}
+  .portals,.services,.contact,.fgrid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .app{grid-template-columns:1fr;padding:32px}
+  section{padding:68px 0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .grid{grid-template-columns:1fr}
+  .portal{padding:28px}
+  .hero-ctas .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Direct naar inhoud</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Hypotheekrente API – home">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M70 23.5L40.0003 7L10 23.5V56.5L40.0003 73L70 56.5V23.5ZM40.0003 12.7064L15 26.4564V53.5436L40.0003 67.2936L55.3281 58.8633L36.4648 40H43.5359L59.89 56.3542L65 53.5437V26.4563L40.0003 12.7064Z" fill="currentColor"/></svg>
+      <span>HYPOTHEEKRENTE API<small>API's &amp; webservices</small></span>
+    </a>
+    <button class="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M51.002 47L54.002 44H71.002L74.002 48V56L70.002 60V65L63.002 70H17.002L10.002 65V60L6.00195 56V48L10.002 44H48.002L51.002 47ZM15.002 62.4268L18.6035 65H61.4004L65.002 62.4268V60H15.002V62.4268ZM11.002 50.0703V53.9297L12.0723 55H67.9316L69.002 53.9297V49.666L68.502 49H56.0723L51.002 54.0713L45.9316 49H12.0723L11.002 50.0703Z" fill="currentColor"/><path d="M74.5742 37.5664L73.4297 42.4336L65.502 40.5674L57.002 42.5684L48.502 40.5674L40.002 42.5684L31.502 40.5674L23.002 42.5684L14.502 40.5674L6.57422 42.4336L5.42969 37.5664L14.502 35.4316L23.002 37.4326L31.502 35.4316L40.002 37.4326L48.502 35.4316L57.002 37.4326L65.502 35.4316L74.5742 37.5664Z" fill="currentColor"/><path d="M38.9521 27.5H34.002V22.5H38.9521V27.5Z" fill="currentColor"/><path d="M28.9521 24.5H24.002V19.5H28.9521V24.5Z" fill="currentColor"/><path d="M54.9521 24.5H50.002V19.5H54.9521V24.5Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M63.002 14L70.002 20V34H10.002V20L17.002 14L40.002 10L63.002 14ZM19.2129 18.6904L15.002 22.2998V29H65.002V22.2998L60.792 18.6904L40.002 15.0752L19.2129 18.6904Z" fill="currentColor"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><a href="#portalen">Portalen</a></li>
+      <li><a href="#apis">API's</a></li>
+      <li><a href="#diensten">Rapporten</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-yellow" href="https://api.hypotheekbond.nl/" target="_blank" rel="noopener">API catalogus</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <svg class="hex-bg" viewBox="0 0 80 80" aria-hidden="true"><path fill-rule="evenodd" d="M70 23.5L40.0003 7L10 23.5V56.5L40.0003 73L70 56.5V23.5ZM40.0003 12.7064L15 26.4564V53.5436L40.0003 67.2936L55.3281 58.8633L36.4648 40H43.5359L59.89 56.3542L65 53.5437V26.4563L40.0003 12.7064Z" fill="currentColor"/></svg>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Hypotheekrente-api.nl</div>
+        <h1>Hypotheekrente-api <span>en webservices</span></h1>
+        <p class="lead">Wij ontvangen de rentetarieven van banken, verzekeraars en regiepartijen en bundelen ze tot één actueel overzicht. Bouw er uw eigen hypotheektool of websitetoepassing mee. Met onze HYPOTHEEKRENTE-API beschikt u altijd over de actuele hypotheekrentetarieven.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-yellow" href="https://api.hypotheekbond.nl/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M26 36V19H54V36H26ZM31 24H49V31H31V24Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M63 61L67 56V7H20L13 14V66L20 73H67V66.0526L63 61ZM62 12V49H20L18 50.9592V16.0711L22.0711 12H62ZM18 63.9289V57.9585L22.0409 54H62V54.1416L59.0742 57.9033L56.6099 60.9837L59.0664 64.0866L62 67.8584V68H22.0711L18 63.9289Z" fill="currentColor"/></svg> Hypotheek API Catalogus</a>
+          <a class="btn btn-ghost" href="https://api-connect.vh.eblinqx.tech/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M53.0176 60.5176L40 73.5352L26.9824 60.5176L30.5176 56.9824L40 66.4648L49.4824 56.9824L53.0176 60.5176Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M53.5352 40L40 53.5352L26.4648 40L40 26.4648L53.5352 40ZM33.5352 40L40 46.4648L46.4648 40L40 33.5352L33.5352 40Z" fill="currentColor"/><path d="M23.0176 30.5176L13.5352 40L23.0176 49.4824L19.4824 53.0176L6.46484 40L19.4824 26.9824L23.0176 30.5176Z" fill="currentColor"/><path d="M73.5352 40L60.5176 53.0176L56.9824 49.4824L66.4648 40L56.9824 30.5176L60.5176 26.9824L73.5352 40Z" fill="currentColor"/><path d="M53.0176 19.4824L49.4824 23.0176L40 13.5352L30.5176 23.0176L26.9824 19.4824L40 6.46484L53.0176 19.4824Z" fill="currentColor"/></svg> Blinqx Connect</a>
+        </div>
+      </div>
+      <div class="code" role="img" aria-label="Illustratief voorbeeld van een API-response met hypotheekrentetarieven">
+        <div class="code-head"><i></i><i></i><i></i><span>GET /hypotheekrente</span></div>
+<pre><span class="c">// Schematische response</span>
+{
+  <span class="k">"geldverstrekker"</span>: <span class="s">"Voorbeeldbank"</span>,
+  <span class="k">"aflosvorm"</span>: <span class="s">"annuitair"</span>,
+  <span class="k">"nhg"</span>: <span class="n">true</span>,
+  <span class="k">"rentevastperiode"</span>: <span class="n">10</span>,
+  <span class="k">"risicoklasse"</span>: <span class="s">"LTV ≤ 60%"</span>,
+  <span class="k">"rente"</span>: <span class="s">"…"</span>,
+  <span class="k">"peildatum"</span>: <span class="s">"…"</span>
+}</pre>
+        <div class="code-note">Illustratief voorbeeld van de structuur – geen actuele tarieven. Zie de catalogus voor de echte specificatie.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="portalen">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Ontwikkelaarsportalen</div>
+          <h2>Kies uw ingang</h2>
+        </div>
+        <p class="lead">Alle specificaties, voorbeelden en toegang vindt u in onze portalen.</p>
+      </div>
+      <div class="portals">
+        <a class="portal p-yellow" href="https://api.hypotheekbond.nl/" target="_blank" rel="noopener">
+          <span class="tag">Catalogus</span>
+          <span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M26 36V19H54V36H26ZM31 24H49V31H31V24Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M63 61L67 56V7H20L13 14V66L20 73H67V66.0526L63 61ZM62 12V49H20L18 50.9592V16.0711L22.0711 12H62ZM18 63.9289V57.9585L22.0409 54H62V54.1416L59.0742 57.9033L56.6099 60.9837L59.0664 64.0866L62 67.8584V68H22.0711L18 63.9289Z" fill="currentColor"/></svg></span>
+          <h3 style="font-size:1.6rem;margin:0">Hypotheek API Catalogus</h3>
+          <p>Het complete overzicht van hypotheek-API's en webservices: rente, maximale hypotheek, NHG, belasting, toetsing en meer.</p>
+          <span class="url">api.hypotheekbond.nl</span>
+          <span class="go">Bekijk de catalogus <svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.22 68.1512L29.8167 40.0004L15.22 11.8496L10.7813 14.1512L24.1845 40.0004L10.7812 65.8496L15.22 68.1512Z" fill="currentColor"/><path d="M49.8167 40.0004L35.22 68.1512L30.7812 65.8496L44.1845 40.0004L30.7813 14.1512L35.22 11.8496L49.8167 40.0004Z" fill="currentColor"/><path d="M69.8167 40.0004L55.22 68.1512L50.7812 65.8496L64.1845 40.0004L50.7813 14.1512L55.22 11.8496L69.8167 40.0004Z" fill="currentColor"/></svg></span>
+        </a>
+        <a class="portal p-navy" href="https://api-connect.vh.eblinqx.tech/" target="_blank" rel="noopener">
+          <span class="tag">Blinqx</span>
+          <span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M53.0176 60.5176L40 73.5352L26.9824 60.5176L30.5176 56.9824L40 66.4648L49.4824 56.9824L53.0176 60.5176Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M53.5352 40L40 53.5352L26.4648 40L40 26.4648L53.5352 40ZM33.5352 40L40 46.4648L46.4648 40L40 33.5352L33.5352 40Z" fill="currentColor"/><path d="M23.0176 30.5176L13.5352 40L23.0176 49.4824L19.4824 53.0176L6.46484 40L19.4824 26.9824L23.0176 30.5176Z" fill="currentColor"/><path d="M73.5352 40L60.5176 53.0176L56.9824 49.4824L66.4648 40L56.9824 30.5176L60.5176 26.9824L73.5352 40Z" fill="currentColor"/><path d="M53.0176 19.4824L49.4824 23.0176L40 13.5352L30.5176 23.0176L26.9824 19.4824L40 6.46484L53.0176 19.4824Z" fill="currentColor"/></svg></span>
+          <h3 style="font-size:1.6rem;margin:0">Blinqx Connect</h3>
+          <p>Koppel uw applicatie via het Blinqx Connect-platform aan de Blinqx Verzekering &amp; Hypotheek-diensten.</p>
+          <span class="url">api-connect.vh.eblinqx.tech</span>
+          <span class="go">Naar Blinqx Connect <svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.22 68.1512L29.8167 40.0004L15.22 11.8496L10.7813 14.1512L24.1845 40.0004L10.7812 65.8496L15.22 68.1512Z" fill="currentColor"/><path d="M49.8167 40.0004L35.22 68.1512L30.7812 65.8496L44.1845 40.0004L30.7813 14.1512L35.22 11.8496L49.8167 40.0004Z" fill="currentColor"/><path d="M69.8167 40.0004L55.22 68.1512L50.7812 65.8496L64.1845 40.0004L50.7813 14.1512L55.22 11.8496L69.8167 40.0004Z" fill="currentColor"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apis" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">API's &amp; webservices</div>
+          <h2>Tevens bieden wij u aan</h2>
+        </div>
+        <a class="btn btn-outline" href="https://api.hypotheekbond.nl/" target="_blank" rel="noopener">Bekijk de Hypotheek API Catalogus <svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.22 68.1512L29.8167 40.0004L15.22 11.8496L10.7813 14.1512L24.1845 40.0004L10.7812 65.8496L15.22 68.1512Z" fill="currentColor"/><path d="M49.8167 40.0004L35.22 68.1512L30.7812 65.8496L44.1845 40.0004L30.7813 14.1512L35.22 11.8496L49.8167 40.0004Z" fill="currentColor"/><path d="M69.8167 40.0004L55.22 68.1512L50.7812 65.8496L64.1845 40.0004L50.7813 14.1512L55.22 11.8496L69.8167 40.0004Z" fill="currentColor"/></svg></a>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 25.5H33.9286L27.5 32.25V35.5H25L25 40.5H27.5V43.5H25L25 48.5H27.5V51.75L33.9286 58.5H50V53.5H36.0714L32.5 49.75V48.5H43L43 43.5H32.5V40.5H43L43 35.5H32.5V34.25L36.0714 30.5H50V25.5Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M40.0007 7L70 24V70H10L10.0007 24L40.0007 7ZM15.0006 26.9137L40.0006 12.747L65 26.9136V65H15.0001L15.0006 26.9137Z" fill="currentColor"/></svg></span><h3>Maximale hypotheek api</h3><p>Bereken de maximale leencapaciteit op basis van inkomen en lasten.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.4175 10.5H58V15.5H30.5825L22.5 24.1142V30.5H46V35.5H22.5V44.5H46V49.5H22.5V55.8858L30.5825 64.5H58V69.5H28.4175L17.5 57.8642V49.5H10L10 44.5H17.5V35.5H10L10 30.5H17.5V22.1358L28.4175 10.5Z" fill="currentColor"/></svg></span><h3>Bruto netto api</h3><p>Van bruto hypotheeklasten naar netto maandlasten.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M46.5 53.5L49 51V42.5L40.0001 37L31 42.5V51L33.5 53.5V63H46.5V53.5ZM41.5 58V51.4289L44 48.9289V45.3042L40.0001 42.8597L36 45.3042V48.9289L38.5 51.4289V58H41.5Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23 27V15.0282L30.5556 7H49.4445L57 15.0282V27H66V73H14V27H23ZM28 17.011L32.716 12H47.284L52 17.011V27H28V17.011ZM19 32V68H61V32H19Z" fill="currentColor"/></svg></span><h3>NHG api</h3><p>Toets aan de voorwaarden van de Nationale Hypotheek Garantie.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40.0003 72.8604L69.5 56.4715V23.5295L40.0003 7.14062L10.5 23.5295V37.329L5.38678 33.9202L2.61328 38.0805L13 45.005L23.3868 38.0805L20.6133 33.9202L15.5 37.3291V26.4715L40.0003 12.8604L64.5 26.4715V53.5295L40.0003 67.1406L14.2141 52.8151L11.7859 57.1859L40.0003 72.8604Z" fill="currentColor"/><path d="M35.4645 25.0001H50V30.0001H37.5355L34.5355 33.0001H43L43 38.0001H34.5V41.0001H43L43 46.0001H34.5355L37.5355 49.0001H50V54.0001H35.4645L29.5 48.0356V46.0001H27L27 41.0001H29.5V38.0001H27L27 33.0001H29.5V30.9645L35.4645 25.0001Z" fill="currentColor"/></svg></span><h3>Belasting api</h3><p>Fiscale berekeningen rond de eigen woning.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M55 63V40.1579L40.0003 32L25.0003 40.1579L25 63H55ZM40.0003 37.6916L30.0003 43.1302L30.0001 58H33V47H47V58H50V43.1302L40.0003 37.6916ZM42 58V52H38V58H42Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13 73V19.9497L26.125 7H67V73H13ZM62 12V68H18V26.5H32.5V12H62ZM27.5 12.6674L18.5478 21.5H27.5V12.6674Z" fill="currentColor"/></svg></span><h3>Maximum LTV api</h3><p>Maximale loan-to-value ten opzichte van de woningwaarde.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M40.0001 7L48 11.5V13.5H68V18.5H61.904L68.8846 35H73L70.7059 51H49.2941L47 35H51.1154L58.0963 18.5H48V20.5L42.5 23.5938V58H61L65 62L67 70H13L15 62L19 58H37.5L37.5 23.5937L32 20.5V18.5H21.904L28.8846 35H33L30.7059 51H9.29412L7 35H11.1154L18.0963 18.5H12V13.5H32V11.5L40.0001 7ZM37 14.4243L40.0001 12.7367L43 14.4242V17.5758L40.0001 19.2633L37 17.5757V14.4243ZM23.4556 35H16.5445L20.0001 26.8324L23.4556 35ZM13.6283 46L12.768 40H27.232L26.3717 46H13.6283ZM53.6283 46L52.768 40H67.232L66.3717 46H53.6283ZM60.0001 26.8324L63.4556 35H56.5445L60.0001 26.8324ZM60.4852 64.5562L58.9289 63H21.0711L19.5148 64.5562L19.4039 65H60.5961L60.4852 64.5562Z" fill="currentColor"/></svg></span><h3>Maximum LTI api</h3><p>Maximale loan-to-income op basis van het toetsinkomen.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M48 25.5H33.4645L27.5 31.4645V33.5H25L25 38.5H27.5V41.5H25L25 46.5H27.5V48.5355L33.4645 54.5H48V49.5H35.5355L32.5355 46.5H41L41 41.5H32.5V38.5H41L41 33.5H32.5355L35.5355 30.5H48V25.5Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M40.0003 7L70 23.5V56.5L40.0003 73L10 56.5V23.5L40.0003 7ZM15 26.4564L40.0003 12.7064L65 26.4563V53.5437L40.0003 67.2936L15 53.5436V26.4564Z" fill="currentColor"/></svg></span><h3>Inkomen bepalen api</h3><p>Bepaal het toetsinkomen voor loondienst.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 56V51H37V56H32Z" fill="currentColor"/><path d="M44 51V56H49V51H44Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M56 13H53V15H67L70 36H67V70H13V36H10L13 15H27V13H24V8H56V13ZM32 13H48V15H32V13ZM15.765 31L17.3365 20H24.7112L23.2445 31H15.765ZM28.2888 31L29.7555 20H38V31H28.2888ZM56.8721 31H64.235L62.6635 20H56.1388L56.8721 31ZM51.861 31L51.1277 20H43V31H51.861ZM62 65H56V39H24V65H18V36H62V65ZM29 44H38L38 65H29V44ZM51 65H43V44H51V65Z" fill="currentColor"/></svg></span><h3>Ondernemers inkomen bepalen api</h3><p>Inkomensbepaling voor zelfstandig ondernemers.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M51 16H46V28H51V16Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60 40V33L61 34H67L73 28V22L67 16H61L60 17V7H20V17L19 16H13L7 22V28L13 34H19L20 33V40L30 50H31.75V58.8889H26.5L20 65.3333V73H59V65.3333L52.5 58.8889H47.25V50H50L60 40ZM55 12H25V37.9289L32.0711 45H47.9289L55 37.9289V12ZM63.0711 29L60 25.9289V24.0711L63.0711 21H64.9289L68 24.0711V25.9289L64.9289 29H63.0711ZM20 25.9289V24.0711L16.9289 21H15.0711L12 24.0711V25.9289L15.0711 29H16.9289L20 25.9289ZM36.75 63.8889V50H42.25V63.8889H50.4415L54 67.417V68H25V67.417L28.5585 63.8889H36.75Z" fill="currentColor"/></svg></span><h3>Rente top 5 api</h3><p>De vijf scherpste tarieven per rentevastperiode.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M70 70H10V10H70V70ZM15 18.6865L37.8125 25.2773L54.7227 42.1875L61.3135 65H65V15H15V18.6865ZM15 65H56.1094L50.2773 44.8125L35.1885 29.7236L15 23.8906V65Z" fill="currentColor"/></svg></span><h3>Annuïteiten api</h3><p>Maandlasten en aflossingsschema voor annuïteiten.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M27.5 54H22.5V49H27.5V54Z" fill="currentColor"/><path d="M37.5 54H32.5V49H37.5V54Z" fill="currentColor"/><path d="M47.5 54H42.5V49H47.5V54Z" fill="currentColor"/><path d="M57.5 54H52.5V49H57.5V54Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M70 46.5V70H10V10L70 46.5ZM15 49H17.5V54H15V65H65V54H62.5V49H64.4893L15 18.8936V49Z" fill="currentColor"/></svg></span><h3>Lineaire api</h3><p>Maandlasten en aflossingsschema voor lineair.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M40.0001 19L51 25.25V37.75L40.0001 44L29 37.75V25.25L40.0001 19ZM34 28.1598L40.0001 24.7507L46 28.1598V34.8402L40.0001 38.2493L34 34.8402V28.1598Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M40 7L62 19V42.5L40 73L18 42.5V19L40 7ZM23 21.9682L40 12.6954L57 21.9682V40.8849L40 64.4531L23 40.8849V21.9682Z" fill="currentColor"/></svg></span><h3>Postcode api</h3><p>Adresgegevens op basis van postcode en huisnummer.</p></div>
+        <div class="card"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M70 23.5L40.0003 7L10 23.5V56.5L40.0003 73L70 56.5V23.5ZM35.1123 15.3947L17.4079 25.132L23.6203 34.9988L35.1123 15.3947ZM15 50.5V30.6919L27.4718 50.5H15ZM47.3609 50.5H33.3803L26.6217 39.7657L32.6395 29.5H46.6199L53.3787 40.2345L47.3609 50.5ZM56.38 45.0014L44.8881 64.6054L62.5923 54.8679L56.38 45.0014ZM65 49.3078V29.5H52.5284L65 49.3078ZM41.8785 13.7394L35.5705 24.5H61.4431L41.8785 13.7394ZM18.5571 55.5H44.4299L38.122 66.2606L18.5571 55.5Z" fill="currentColor"/></svg></span><h3>HDN import api</h3><p>Importeer HDN-berichten in uw eigen applicatie.</p></div>
+        <a class="card more" href="https://api.hypotheekbond.nl/" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M26 13L17.0001 8L8 13V23L17.0001 28L26 23V13ZM17.0001 13.7198L13 15.942V20.058L17.0001 22.2802L21 20.058V15.942L17.0001 13.7198Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M26 57L17.0001 52L8 57V67L17.0001 72L26 67V57ZM17.0001 57.7198L13 59.942V64.058L17.0001 66.2802L21 64.058V59.942L17.0001 57.7198Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M17.0001 30L26 35V45L17.0001 50L8 45V35L17.0001 30ZM13 37.942L17.0001 35.7198L21 37.942V42.058L17.0001 44.2802L13 42.058V37.942Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M71 13L62.0001 8L53 13V23L62.0001 28L71 23V13ZM62.0001 13.7198L58 15.942V20.058L62.0001 22.2802L66 20.058V15.942L62.0001 13.7198Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M62.0001 52L71 57V67L62.0001 72L53 67V57L62.0001 52ZM58 59.942L62.0001 57.7198L66 59.942V64.058L62.0001 66.2802L58 64.058V59.942Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M72 35L63.0001 30L54 35V45L63.0001 50L72 45V35ZM63.0001 35.7198L59 37.942V42.058L63.0001 44.2802L67 42.058V37.942L63.0001 35.7198Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M39.5001 8L48.5 13V23L39.5001 28L30.5 23V13L39.5001 8ZM35.5 15.942L39.5001 13.7198L43.5 15.942V20.058L39.5001 22.2802L35.5 20.058V15.942Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M48.5 57L39.5001 52L30.5 57V67L39.5001 72L48.5 67V57ZM39.5001 57.7198L35.5 59.942V64.058L39.5001 66.2802L43.5 64.058V59.942L39.5001 57.7198Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M39.5001 30L48.5 35V45L39.5001 50L30.5 45V35L39.5001 30ZM35.5 37.942L39.5001 35.7198L43.5 37.942V42.058L39.5001 44.2802L35.5 42.058V37.942Z" fill="currentColor"/></svg></span><h3>En nog veel meer</h3><p>Bekijk alle API's in de catalogus →</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="app">
+        <svg class="deco" viewBox="0 0 80 80" aria-hidden="true"><path fill-rule="evenodd" d="M70 23.5L40.0003 7L10 23.5V56.5L40.0003 73L70 56.5V23.5ZM40.0003 12.7064L15 26.4564V53.5436L40.0003 67.2936L55.3281 58.8633L36.4648 40H43.5359L59.89 56.3542L65 53.5437V26.4563L40.0003 12.7064Z" fill="currentColor"/></svg>
+        <div>
+          <div class="eyebrow">Voorbeeldtoepassing</div>
+          <h2>Bekijk het in de praktijk</h2>
+          <p>Op hypotheekrente-app.nl ziet u hoe de HYPOTHEEKRENTE-API in een eigen toepassing werkt.</p>
+        </div>
+        <a class="btn btn-navy" href="https://www.hypotheekrente-app.nl/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 20L30 20V15L50 15V20Z" fill="currentColor"/><path d="M40 65C41.3807 65 42.5 63.8807 42.5 62.5C42.5 61.1193 41.3807 60 40 60C38.6193 60 37.5 61.1193 37.5 62.5C37.5 63.8807 38.6193 65 40 65Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M57 7H23L16 14V66L23 73H57L64 66V14L57 7ZM25.0711 12L21 16.0711V63.9289L25.0711 68H54.9289L59 63.9289V16.0711L54.9289 12H25.0711Z" fill="currentColor"/></svg> hypotheekrente-app.nl</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="diensten" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Rapporten &amp; diensten</div>
+          <h2>Meer dan rente</h2>
+        </div>
+      </div>
+      <div class="services">
+        <div class="svc" style="--c:var(--teal)">
+          <span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M55 63V40.1579L40.0003 32L25.0003 40.1579L25 63H55ZM40.0003 37.6916L30.0003 43.1302L30.0001 58H33V47H47V58H50V43.1302L40.0003 37.6916ZM42 58V52H38V58H42Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13 73V19.9497L26.125 7H67V73H13ZM62 12V68H18V26.5H32.5V12H62ZM27.5 12.6674L18.5478 21.5H27.5V12.6674Z" fill="currentColor"/></svg></span>
+          <h3>Woningwaarde rapport</h3>
+          <p>Een indicatie van de waarde van een woning, direct als rapport.</p>
+          <a class="btn btn-navy" href="https://www.rwwr.nl/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.2323 33.7673L40.0001 52.535L58.7678 33.7673L55.2323 30.2317L42.5001 42.964V9.99951L37.5001 9.99951L37.5001 42.964L24.7678 30.2317L21.2323 33.7673Z" fill="currentColor"/><path d="M15.5 39.9999V55.8394L24.1605 64.4999H55.8395L64.5 55.8394V39.9999H69.5V57.9104L57.9105 69.4999H22.0895L10.5 57.9104V39.9999H15.5Z" fill="currentColor"/></svg> Download hier</a>
+        </div>
+        <div class="svc" style="--c:var(--orange)">
+          <span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.1306 61.3323L6.99829 53.2V26.8L26.7983 7H72.9983V53.2L53.1983 73H26.7983L18.6661 64.8678L8.766 74.768L5.23047 71.2324L15.1306 61.3323ZM11.9983 51.1289V28.8711L28.8694 12H67.9983V51.1289L51.1272 68H28.8694L22.2017 61.3323L28.034 55.5H52.9983V50.5H33.034L41.034 42.5H52.9983V37.5H46.034L54.766 28.768L51.2305 25.2324L42.4983 33.9646V27H37.4983V38.9646L29.4983 46.9646V27H24.4983V51.9646L18.6661 57.7968L11.9983 51.1289Z" fill="currentColor"/></svg></span>
+          <h3>Duurzaamheidsrapport</h3>
+          <p>Inzicht in de verduurzamingsmogelijkheden van een woning.</p>
+          <a class="btn btn-navy" href="https://www.duurzaamheidsprofiel.nl/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.2323 33.7673L40.0001 52.535L58.7678 33.7673L55.2323 30.2317L42.5001 42.964V9.99951L37.5001 9.99951L37.5001 42.964L24.7678 30.2317L21.2323 33.7673Z" fill="currentColor"/><path d="M15.5 39.9999V55.8394L24.1605 64.4999H55.8395L64.5 55.8394V39.9999H69.5V57.9104L57.9105 69.4999H22.0895L10.5 57.9104V39.9999H15.5Z" fill="currentColor"/></svg> Download hier</a>
+        </div>
+        <div class="svc" style="--c:var(--pink)">
+          <span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M51.5 35.5L40.0001 29L28.5 35.5V48.5L37.3464 53.5001L30.8161 53.5001L26 57.8973V62H31V60.1027L32.7553 58.5001L47.2447 58.5L49 60.1027V62H54V57.8973L49.1839 53.5L42.6539 53.5L51.5 48.5V35.5ZM40.0001 34.7434L33.5 38.4173V45.5827L40.0001 49.2566L46.5 45.5827V38.4173L40.0001 34.7434Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13 73V19.9497L26.125 7H67V73H13ZM62 12V68H18V26.5H32.5V12H62ZM27.5 12.6674L18.5478 21.5H27.5V12.6674Z" fill="currentColor"/></svg></span>
+          <h3>Actief klantbeheer</h3>
+          <p>Blijf proactief in contact met uw klanten na het advies.</p>
+          <a class="btn btn-navy" href="https://www.actiefbeheer.nl/" target="_blank" rel="noopener">Lees meer <svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.22 68.1512L29.8167 40.0004L15.22 11.8496L10.7813 14.1512L24.1845 40.0004L10.7812 65.8496L15.22 68.1512Z" fill="currentColor"/><path d="M49.8167 40.0004L35.22 68.1512L30.7812 65.8496L44.1845 40.0004L30.7813 14.1512L35.22 11.8496L49.8167 40.0004Z" fill="currentColor"/><path d="M69.8167 40.0004L55.22 68.1512L50.7812 65.8496L64.1845 40.0004L50.7813 14.1512L55.22 11.8496L69.8167 40.0004Z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Voor meer informatie kunt u ons bereiken</h2>
+        <p class="lead">Vragen over toegang, tarieven of een koppeling? Neem gerust contact op.</p>
+      </div>
+      <div class="cbox">
+        <a class="cline" href="tel:+31621247257"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 20L30 20V15L50 15V20Z" fill="currentColor"/><path d="M40 65C41.3807 65 42.5 63.8807 42.5 62.5C42.5 61.1193 41.3807 60 40 60C38.6193 60 37.5 61.1193 37.5 62.5C37.5 63.8807 38.6193 65 40 65Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M57 7H23L16 14V66L23 73H57L64 66V14L57 7ZM25.0711 12L21 16.0711V63.9289L25.0711 68H54.9289L59 63.9289V16.0711L54.9289 12H25.0711Z" fill="currentColor"/></svg></span><span><small>Telefoon</small><strong>06-21247257</strong></span></a>
+        <a class="cline" href="mailto:jeroen.oversteegen@blinqx.tech"><span class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 67V13H73V67H7ZM12 18H68V24.7601L40 40.6268L12 24.7601V18ZM12 30.5071V62H68V30.5071L40 46.3737L12 30.5071Z" fill="currentColor"/></svg></span><span><small>E-mail</small><strong>jeroen.oversteegen@blinqx.tech</strong></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" style="color:#fff"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M70 23.5L40.0003 7L10 23.5V56.5L40.0003 73L70 56.5V23.5ZM40.0003 12.7064L15 26.4564V53.5436L40.0003 67.2936L55.3281 58.8633L36.4648 40H43.5359L59.89 56.3542L65 53.5437V26.4563L40.0003 12.7064Z" fill="currentColor"/></svg><span>HYPOTHEEKRENTE API</span></a>
+        <p style="margin-top:16px">HYPOTHEEKRENTE-API.NL is een initiatief van <a href="https://www.hollandwebservices.nl/" target="_blank" rel="noopener"><u>Holland Webservices</u></a> en de <a href="https://www.hypotheekbond.nl/" target="_blank" rel="noopener"><u>Nationale Hypotheekbond</u></a>.</p>
+      </div>
+      <div>
+        <h4>Portalen</h4>
+        <ul>
+          <li><a href="https://api.hypotheekbond.nl/" target="_blank" rel="noopener">Hypotheek API Catalogus</a></li>
+          <li><a href="https://api-connect.vh.eblinqx.tech/" target="_blank" rel="noopener">Blinqx Connect</a></li>
+          <li><a href="https://www.hypotheekrente-app.nl/" target="_blank" rel="noopener">hypotheekrente-app.nl</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="https://www.rwwr.nl/" target="_blank" rel="noopener">Woningwaarde rapport</a></li>
+          <li><a href="https://www.duurzaamheidsprofiel.nl/" target="_blank" rel="noopener">Duurzaamheidsrapport</a></li>
+          <li><a href="https://www.actiefbeheer.nl/" target="_blank" rel="noopener">Actief klantbeheer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="yr">2026</span> Hypotheekrente-api.nl</span>
+      <span>Holland Webservices · Nationale Hypotheekbond · Blinqx</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.addEventListener('click',function(e){if(e.target.closest('a')){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

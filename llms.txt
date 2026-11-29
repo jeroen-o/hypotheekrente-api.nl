@@ -1,0 +1,48 @@
+# Hypotheekrente-api.nl
+
+> Hypotheekrente-api.nl biedt een API en webservices voor hypotheekrentetarieven en hypotheekberekeningen in Nederland. De Hypotheekrente-API ontvangt rentetarieven van banken, verzekeraars en regiepartijen en bundelt die tot één overzicht, zodat ontwikkelaars ze in hun eigen hypotheektool, app of website kunnen tonen. Hypotheekrente-api.nl is een initiatief van Blinqx Verzekering & Hypotheek, onderdeel van Blinqx.
+
+Belangrijke feiten:
+- Aanbieder: Blinqx Verzekering & Hypotheek (Blinqx)
+- Doelgroep: softwareontwikkelaars, hypotheekadviseurs, financieel dienstverleners en vergelijkingssites
+- Taal en markt: Nederlands, Nederlandse hypotheekmarkt
+- Tarieven voor gebruik van de API: op aanvraag
+- Contact: 06-21247257, jeroen.oversteegen@blinqx.tech
+
+## Ontwikkelaarsportalen
+
+- [Hypotheek API Catalogus](https://api.hypotheekbond.nl/): overzicht en specificaties van alle hypotheek-API's en webservices
+- [Blinqx Connect](https://api-connect.vh.eblinqx.tech/): koppelplatform van Blinqx Verzekering & Hypotheek
+- [Banking & Insurance](https://support-eblinqx-connect.nl/banking-insurance/index.html): documentatie en support voor Banking & Insurance
+
+## Beschikbare API's en webservices
+
+- Hypotheekrente API: rentetarieven per geldverstrekker, aflosvorm, rentevastperiode, NHG en risicoklasse (LTV)
+- Maximale hypotheek API: maximale leencapaciteit op basis van inkomen en lasten
+- Bruto netto API: van bruto hypotheeklasten naar netto maandlasten
+- NHG API: toetsing aan de voorwaarden van de Nationale Hypotheek Garantie
+- Belasting API: fiscale berekeningen rond de eigen woning
+- Maximum LTV API: maximale loan-to-value ten opzichte van de woningwaarde
+- Maximum LTI API: maximale loan-to-income op basis van het toetsinkomen
+- Inkomen bepalen API: toetsinkomen voor loondienst
+- Ondernemers inkomen bepalen API: inkomensbepaling voor zelfstandig ondernemers
+- Rente top 5 API: de vijf laagste tarieven per rentevastperiode
+- Annuïteiten API en Lineaire API: maandlasten en aflossingsschema's
+- Postcode API: adresgegevens op basis van postcode en huisnummer
+- HDN import API: HDN-berichten importeren
+
+## Voorbeeldtoepassing en diensten
+
+- [hypotheekrente-app.nl](https://www.hypotheekrente-app.nl/): voorbeeldtoepassing van de Hypotheekrente-API
+- [Woningwaarde rapport](https://www.rwwr.nl/)
+- [Duurzaamheidsrapport](https://www.duurzaamheidsprofiel.nl/)
+- [Actief klantbeheer](https://www.actiefbeheer.nl/)
+
+## Meer van Blinqx
+
+- [Woningcijfer.nl](https://www.woningcijfer.nl/)
+- [Klimaatcijfer.nl](https://www.klimaatcijfer.nl/)
+- [Funderingscijfer.nl](https://www.funderingscijfer.nl/)
+- [PandWise.nl](https://www.pandwise.nl/)
+- [Hypotheekcijfer.nl](https://www.hypotheekcijfer.nl/)
+- [Pensioencijfer.nl](https://www.pensioencijfer.nl/)

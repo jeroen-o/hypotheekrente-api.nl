@@ -5,8 +5,9 @@ Website van HYPOTHEEKRENTE-API.NL in Blinqx-huisstijl, gehost op GitHub Pages (`
 | Bestand | Doel |
 |---|---|
 | `index.html` | Standalone pagina: één bestand, geen build-step, geen externe afhankelijkheden. Blinqx-iconen en -logo inline. |
-| `og-image.png` | Deelafbeelding (1200×630) voor social media / Open Graph |
-| `apple-touch-icon.png` | Icoon voor iOS/Android-homescreen en Organization-logo |
+| `og-image.png` | Deelafbeelding (1200×630, < 300 KB) voor WhatsApp, LinkedIn, Facebook en X. Bij een nieuwe versie het `?v=`-nummer in de meta-tags ophogen. |
+| `favicon.ico`, `favicon.svg`, `favicon-96x96.png` | Favicons (Blinqx-beeldmerk) |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `site.webmanifest` | Iconen voor homescreen (iOS/Android); `icon-512.png` is ook het Organization-logo |
 | `robots.txt` | Staat alle zoekmachines en AI-crawlers toe, verwijst naar sitemap |
 | `sitemap.xml` | Sitemap voor zoekmachines |
 | `llms.txt` | Samenvatting voor AI-assistenten (GEO) |

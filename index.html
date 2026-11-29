@@ -144,7 +144,7 @@ section{padding:96px 0}
 
 /* footer */
 footer{background:var(--navy);color:#C9D3E0;padding:56px 0 32px;font-size:.92rem}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 footer h4{color:#fff;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{text-decoration:none}
@@ -153,6 +153,8 @@ footer a:hover{color:var(--yellow)}
 
 /* responsive */
 @media (max-width:1020px){
+  .fgrid{grid-template-columns:1fr 1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
   .grid{grid-template-columns:repeat(3,1fr)}
   .hero .wrap{grid-template-columns:1fr;gap:48px;padding-top:64px;padding-bottom:72px}
 }
@@ -163,7 +165,9 @@ footer a:hover{color:var(--yellow)}
   .menu a{display:block;padding:12px 0}
   .menu .btn{margin-top:8px}
   .burger{display:block}
-  .portals,.services,.contact,.fgrid{grid-template-columns:1fr}
+  .portals,.services,.contact{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
   .grid{grid-template-columns:repeat(2,1fr)}
   .app{grid-template-columns:1fr;padding:32px}
   .app-side{flex-direction:column;align-items:flex-start}
@@ -376,6 +380,18 @@ footer a:hover{color:var(--yellow)}
           <li><a href="https://www.rwwr.nl/" target="_blank" rel="noopener">Woningwaarde rapport</a></li>
           <li><a href="https://www.duurzaamheidsprofiel.nl/" target="_blank" rel="noopener">Duurzaamheidsrapport</a></li>
           <li><a href="https://www.actiefbeheer.nl/" target="_blank" rel="noopener">Actief klantbeheer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Meer van Blinqx</h4>
+        <ul>
+          <li><a href="https://support-eblinqx-connect.nl/banking-insurance/index.html" target="_blank" rel="noopener">Banking &amp; Insurance</a></li>
+          <li><a href="https://www.woningcijfer.nl/" target="_blank" rel="noopener">Woningcijfer.nl</a></li>
+          <li><a href="https://www.klimaatcijfer.nl/" target="_blank" rel="noopener">Klimaatcijfer.nl</a></li>
+          <li><a href="https://www.funderingscijfer.nl/" target="_blank" rel="noopener">Funderingscijfer.nl</a></li>
+          <li><a href="https://www.pandwise.nl/" target="_blank" rel="noopener">PandWise.nl</a></li>
+          <li><a href="https://www.hypotheekcijfer.nl/" target="_blank" rel="noopener">Hypotheekcijfer.nl</a></li>
+          <li><a href="https://www.pensioencijfer.nl/" target="_blank" rel="noopener">Pensioencijfer.nl</a></li>
         </ul>
       </div>
     </div>

@@ -12,14 +12,16 @@ Belangrijke feiten:
 ## Ontwikkelaarsportalen
 
 - [Hypotheek API Catalogus](https://api.hypotheekbond.nl/): overzicht en specificaties van alle hypotheek-API's en webservices
+- [Hypotheekrente API documentatie](https://renteadministratie.hypotheekbond.nl/api/documentation): documentatie van de hypotheekrente-API's
 - [Blinqx Connect](https://api-connect.vh.eblinqx.tech/): koppelplatform van Blinqx Verzekering & Hypotheek
 - [Banking & Insurance](https://support-eblinqx-connect.nl/banking-insurance/index.html): documentatie en support voor Banking & Insurance
 
 ## Beschikbare API's en webservices
 
-- Hypotheekrente API: rentetarieven per geldverstrekker, aflosvorm, rentevastperiode, NHG en risicoklasse (LTV)
+- Hypotheekrenteoverzicht & -tarieven API: rentetarieven per geldverstrekker, aflosvorm, rentevastperiode, NHG en risicoklasse (LTV)
 - Maximale hypotheek API: maximale leencapaciteit op basis van inkomen en lasten
-- Bruto netto API: van bruto hypotheeklasten naar netto maandlasten
+- Netto lasten berekenen API: van bruto hypotheeklasten naar netto maandlasten
+- Maandlasten berekenen API: bruto en netto maandlasten van een hypotheek
 - NHG API: toetsing aan de voorwaarden van de Nationale Hypotheek Garantie
 - Belasting API: fiscale berekeningen rond de eigen woning
 - Maximum LTV API: maximale loan-to-value ten opzichte van de woningwaarde
@@ -29,6 +31,10 @@ Belangrijke feiten:
 - Rente top 5 API: de vijf laagste tarieven per rentevastperiode
 - Annuïteiten API en Lineaire API: maandlasten en aflossingsschema's
 - Postcode API: adresgegevens op basis van postcode en huisnummer
+- Woningwaarde API: indicatie van de marktwaarde van een woning
+- Bouwjaar API: bouwjaar van een woning op basis van het adres
+- Woonoppervlakte API: gebruiksoppervlakte van een woning in m²
+- Perceeloppervlakte API: oppervlakte van het perceel in m²
 - HDN import API: HDN-berichten importeren
 
 ## Voorbeeldtoepassing en diensten
@@ -46,3 +52,8 @@ Belangrijke feiten:
 - [PandWise.nl](https://www.pandwise.nl/)
 - [Hypotheekcijfer.nl](https://www.hypotheekcijfer.nl/)
 - [Pensioencijfer.nl](https://www.pensioencijfer.nl/)
+
+## Juridisch
+
+- [Algemene leveringsvoorwaarden & verwerkersovereenkomsten](https://verzekeringhypotheek.blinqx.tech/algemene-leveringsvoorwaarden-en-verwerkersovereenkomsten)
+- [Blinqx Verzekering & Hypotheek](https://verzekeringhypotheek.blinqx.tech/)
